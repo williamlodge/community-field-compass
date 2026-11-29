@@ -248,7 +248,7 @@ function parseLanguages(value: unknown): { codes: string[] | null; interpretatio
 export function parsePhone(value: unknown): { value: string; ext: string | null } | null {
   if (typeof value !== "string") return null;
   const v = value.trim();
-  const m = /^([+()\d .-]{3,40}?)(?:\s*(?:ext\.?|extension|x)\s*([A-Za-z0-9-]{1,10}))?\.?$/.exec(v);
+  const m = /^([+()\d .-]{3,40}?)(?:\s*(?:ext\.?|extension|x)\s*([A-Za-z0-9-]{1,10}))?\.?$/i.exec(v);
   if (!m || !m[1] || !/[()\d]/.test(m[1])) return null;
   return { value: m[1].trim(), ext: m[2] ?? null };
 }
